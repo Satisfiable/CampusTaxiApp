@@ -1,0 +1,13 @@
+<resources>
+    <style name="Theme.CampusTaxi" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/campus_green</item>
+        <item name="colorPrimaryVariant">@color/campus_dark</item>
+        <item name="colorSecondary">@color/campus_yellow</item>
+        <item name="android:statusBarColor">@color/campus_cream</item>
+        <item name="android:navigationBarColor">@color/campus_cream</item>
+        <item name="android:windowBackground">@color/campus_cream</item>
+        <item name="android:windowSplashScreenBackground">@color/campus_cream</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

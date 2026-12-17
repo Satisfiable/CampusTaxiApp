@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/campus_cream"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <TextView
+            android:id="@+id/back"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:gravity="center_vertical"
+            android:text="‹  Account"
+            android:textColor="@color/campus_green"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/accountTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Settings"
+            android:textColor="@color/campus_dark"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Make Campus Taxi work for you."
+            android:textColor="@color/campus_muted"
+            android:textSize="15sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="@string/ride_preferences"
+            android:textAllCaps="true"
+            android:textColor="@color/campus_green"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/rounded_input"
+            android:orientation="vertical"
+            android:paddingBottom="4dp">
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/rideNotifications"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:minHeight="64dp"
+                android:paddingHorizontal="16dp"
+                android:text="@string/ride_notifications"
+                android:textColor="@color/campus_dark"
+                android:textSize="15sp"
+                app:showText="false" />
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="16dp"
+                android:background="@color/campus_disabled" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:labelFor="@+id/searchRadius"
+                    android:text="@string/search_radius"
+                    android:textColor="@color/campus_dark"
+                    android:textSize="15sp" />
+                <TextView
+                    android:id="@+id/searchRadiusValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/campus_green"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    tools:text="3 km" />
+            </LinearLayout>
+            <com.google.android.material.slider.Slider
+                android:id="@id/searchRadius"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:stepSize="1"
+                android:value="3"
+                android:valueFrom="1"
+                android:valueTo="5"
+                app:labelBehavior="gone"
+                app:thumbColor="@color/campus_green"
+                app:tickColorActive="@color/campus_mint"
+                app:tickColorInactive="@color/campus_muted"
+                app:trackColorActive="@color/campus_green"
+                app:trackColorInactive="@color/campus_disabled" />
+        </LinearLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="ACCESSIBILITY"
+            android:textColor="@color/campus_green"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/largeText"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/rounded_input"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:text="Larger booking status text"
+            android:textColor="@color/campus_dark"
+            android:textSize="15sp"
+            app:showText="false" />
+        <TextView
+            android:id="@+id/sample"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Booking status text preview"
+            android:textColor="@color/campus_muted"
+            android:textSize="16sp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="PAYMENT"
+            android:textColor="@color/campus_green"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/paymentPreference"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="10dp"
+            android:text="Payment preference ›"
+            android:textAllCaps="false"
+            android:textColor="@color/campus_dark"
+            android:textSize="16sp"
+            app:cornerRadius="12dp" />
+        <TextView
+            android:id="@+id/accountNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:text="You choose your pickup spot. We don’t use your phone’s location."
+            android:textColor="@color/campus_muted"
+            android:textSize="13sp" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/signOut"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="26dp"
+            android:text="Sign out"
+            android:textAllCaps="false"
+            android:textColor="@color/campus_error"
+            app:cornerRadius="12dp"
+            app:strokeColor="@color/campus_error" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

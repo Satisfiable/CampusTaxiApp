@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Campus Taxi</string>
+    <string name="stop_unavailable">We don’t stop there. Try %1$s.</string>
+    <string name="demo_ride_notice">This demo won’t send a taxi or charge you.</string>
+    <string name="demo_receipt_notice">Demo ride · You weren’t charged</string>
+    <string name="sending_request">Sending your request...</string>
+    <string name="ride_preferences">Ride preferences</string>
+    <string name="ride_notifications">Ride notifications</string>
+    <string name="search_radius">Search radius</string>
+    <string name="search_radius_km">%1$d km</string>
+</resources>

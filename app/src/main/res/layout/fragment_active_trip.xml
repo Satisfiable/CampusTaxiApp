@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/campus_cream"
+    android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+        <TextView
+            android:id="@+id/back"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:gravity="center_vertical"
+            android:text="‹  Ride home"
+            android:textColor="@color/campus_green"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Your ride is on its way"
+            android:textColor="@color/campus_dark"
+            android:textSize="27sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Meet your driver at your pickup spot."
+            android:textColor="@color/campus_muted"
+            android:textSize="14sp" />
+    </LinearLayout>
+    <FrameLayout
+        android:id="@+id/mapContainer"
+        android:layout_width="match_parent"
+        android:layout_height="230dp"
+        android:background="@color/campus_mint" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/campus_dark"
+        android:paddingLeft="20dp"
+        android:paddingTop="4dp"
+        android:paddingRight="20dp"
+        android:paddingBottom="4dp"
+        android:text="Map © OpenStreetMap contributors · Demo route"
+        android:textColor="@color/campus_cream"
+        android:textSize="10sp" />
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="vertical"
+          android:padding="20dp">
+        <LinearLayout
+            android:id="@+id/findingPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/rounded_input"
+            android:orientation="vertical"
+            android:padding="16dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Request received" android:textColor="@color/campus_dark"
+                android:textSize="16sp" android:textStyle="bold" />
+            <TextView android:id="@+id/route" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="7dp"
+                android:textColor="@color/campus_dark" android:textSize="15sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:text="Keep this screen open for updates."
+                android:textColor="@color/campus_muted" android:textSize="14sp" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/arrivalPanel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+            <TextView android:id="@+id/eta" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:background="@drawable/driver_eta"
+                android:padding="16dp" android:text="Demo · 3 min away"
+                android:textColor="@color/campus_dark" android:textSize="16sp"
+                android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="14dp" android:background="@drawable/rounded_white"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:id="@+id/driver" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="JK     Jin Kim"
+                    android:textColor="@color/campus_dark" android:textSize="17sp"
+                    android:textStyle="bold" />
+                <TextView android:id="@+id/vehicle" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                    android:text="White sedan / CT 2048 · demo"
+                    android:textColor="@color/campus_muted" android:textSize="14sp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/messageDriver"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:layout_marginTop="12dp" android:text="Message driver"
+                    android:textAllCaps="false" app:cornerRadius="12dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/callDriver"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent" android:layout_height="48dp"
+                    android:layout_marginTop="6dp" android:text="Call driver"
+                    android:textAllCaps="false" app:cornerRadius="12dp" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/campus_muted"
+            android:textSize="13sp" />
+        <TextView
+            android:id="@+id/reference"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:gravity="center_vertical"
+            android:text="Tap to copy trip reference"
+            android:textColor="@color/campus_green"
+            android:textSize="12sp" />
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:indeterminate="false"
+            app:indicatorColor="@color/campus_green"
+            app:trackColor="@color/campus_mint" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/cancel"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="18dp"
+            android:text="Cancel ride"
+            android:textAllCaps="false"
+            android:textColor="@color/campus_error"
+            app:cornerRadius="12dp"
+            app:strokeColor="@color/campus_error" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/newBooking"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:text="Plan a new ride"
+            android:textAllCaps="false"
+            app:backgroundTint="@color/campus_green"
+            app:cornerRadius="12dp" />
+      </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

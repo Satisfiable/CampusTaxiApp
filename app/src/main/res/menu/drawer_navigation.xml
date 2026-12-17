@@ -1,0 +1,9 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item android:id="@+id/drawer_book" android:title="Book a ride" />
+        <item android:id="@+id/drawer_saved_places" android:title="Saved places" />
+        <item android:id="@+id/drawer_payment" android:title="Payment methods" />
+        <item android:id="@+id/drawer_help" android:title="Help and support" />
+        <item android:id="@+id/drawer_settings" android:title="Settings" />
+    </group>
+</menu>

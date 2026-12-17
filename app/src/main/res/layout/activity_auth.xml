@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/campus_cream"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+        <TextView android:id="@+id/welcome" android:layout_width="match_parent"
+            android:layout_height="48dp" android:gravity="center_vertical"
+            android:text="‹  Back" android:textColor="@color/campus_green"
+            android:textSize="16sp" android:textStyle="bold" />
+        <TextView android:id="@+id/formTitle" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="24dp"
+            android:text="Welcome back" android:textColor="@color/campus_dark"
+            android:textSize="30sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:layout_marginBottom="32dp"
+            android:text="Sign in to plan your next ride."
+            android:textColor="@color/campus_muted" android:textSize="14sp" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/emailBox" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="Email"
+            app:boxBackgroundMode="filled" app:boxBackgroundColor="@color/campus_mint"
+            app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/email" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="textEmailAddress"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/passwordBox" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="16dp"
+            android:hint="Password" app:boxBackgroundMode="filled"
+            app:boxBackgroundColor="@color/campus_mint" app:endIconMode="password_toggle"
+            app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/password" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="textPassword"
+                android:maxLines="1" android:saveEnabled="false" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:id="@+id/reset" android:layout_width="match_parent"
+            android:layout_height="48dp" android:gravity="center_vertical|end"
+            android:text="Forgot password?" android:textColor="@color/campus_green"
+            android:textSize="14sp" />
+        <TextView android:id="@+id/authStatus" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:text="Use your demo account."
+            android:textColor="@color/campus_muted" android:textSize="14sp" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/submit" android:layout_width="match_parent"
+            android:layout_height="54dp" android:layout_marginTop="20dp"
+            android:text="Sign in" android:textAllCaps="false" android:textSize="16sp"
+            app:backgroundTint="@color/campus_green" app:cornerRadius="12dp" />
+        <TextView android:id="@+id/switchForm" android:layout_width="match_parent"
+            android:layout_height="56dp" android:gravity="center"
+            android:text="New here? Create an account"
+            android:textColor="@color/campus_green" android:textSize="14sp" />
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="52dp"
+            app:cardBackgroundColor="@color/campus_mint"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="0dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Your trip history"
+                    android:textColor="@color/campus_dark"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Sign in to see your past rides and receipts."
+                    android:textColor="@color/campus_muted"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

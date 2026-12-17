@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/campus_cream"
+    android:orientation="vertical"
+    android:padding="24dp">
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="YOUR RIDE"
+        android:textColor="@color/campus_green"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+    <TextView
+        android:id="@+id/rideTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Choose a ride"
+        android:textColor="@color/campus_dark"
+        android:textSize="26sp"
+        android:textStyle="bold" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Find the right fit for your campus journey."
+        android:textColor="@color/campus_muted"
+        android:textSize="14sp" />
+    <RadioGroup
+        android:id="@+id/rideGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp">
+        <RadioButton
+            android:id="@+id/standard"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:background="@drawable/rounded_input"
+            android:buttonTint="@color/campus_green"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
+            android:text="Standard"
+            android:textColor="@color/campus_dark"
+            android:textSize="16sp" />
+        <RadioButton
+            android:id="@+id/large"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/rounded_input"
+            android:buttonTint="@color/campus_green"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
+            android:text="Large"
+            android:textColor="@color/campus_dark"
+            android:textSize="16sp" />
+    </RadioGroup>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/confirmRide"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginTop="24dp"
+        android:text="Confirm ride"
+        android:textAllCaps="false"
+        android:textSize="16sp"
+        app:backgroundTint="@color/campus_green"
+        app:cornerRadius="12dp" />
+    <TextView
+        android:id="@+id/keepRide"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="center"
+        android:text="Keep previous selection"
+        android:textColor="@color/campus_green"
+        android:textSize="14sp" />
+</LinearLayout>

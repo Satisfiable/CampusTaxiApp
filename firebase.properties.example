@@ -1,0 +1,4 @@
+API_KEY=replace-with-current_key
+APP_ID=replace-with-mobilesdk_app_id
+PROJECT_ID=replace-with-project_id
+DATABASE_URL=https://replace-with-exact-database-host/

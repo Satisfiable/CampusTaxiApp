@@ -1,0 +1,80 @@
+<androidx.drawerlayout.widget.DrawerLayout
+   
+        xmlns:android="http://schemas.android.com/apk/res/android"
+   
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+   
+        android:id="@+id/drawer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+    <LinearLayout
+        android:id="@+id/mainColumn"
+        android:orientation="vertical"
+        android:background="@color/campus_cream"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:background="@color/campus_dark"
+            app:titleTextColor="@android:color/white"
+            app:navigationIconTint="@android:color/white"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize" />
+        <FrameLayout
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+           
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/nav"
+            android:background="@color/campus_cream"
+            app:itemIconTint="@color/campus_green"
+            app:itemTextColor="@color/campus_green"
+            app:labelVisibilityMode="labeled"
+                app:menu="@menu/bottom_navigation"
+           
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+    </LinearLayout>
+    <LinearLayout
+        android:layout_width="280dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="@color/campus_cream"
+        android:orientation="vertical">
+        <com.google.android.material.navigation.NavigationView
+            android:id="@+id/drawerMenu"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@color/campus_cream"
+            app:headerLayout="@layout/drawer_header"
+            app:itemBackground="@drawable/drawer_item_background"
+            app:itemHorizontalPadding="20dp"
+            app:itemIconTint="@color/campus_green"
+            app:itemTextColor="@color/campus_dark"
+            app:menu="@menu/drawer_navigation" />
+        <TextView
+            android:id="@+id/drawerSignOut"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingLeft="20dp"
+            android:text="Sign out"
+            android:textColor="@color/campus_green"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="20dp"
+            android:text="Map © OpenStreetMap contributors\nCampus Taxi · 1.0"
+            android:textColor="@color/campus_muted"
+            android:textSize="10sp" />
+    </LinearLayout>
+</androidx.drawerlayout.widget.DrawerLayout>

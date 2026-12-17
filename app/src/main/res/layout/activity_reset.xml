@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/campus_cream" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <TextView android:id="@+id/back" android:layout_width="match_parent"
+            android:layout_height="48dp" android:gravity="center_vertical"
+            android:text="‹  Sign in" android:textColor="@color/campus_green"
+            android:textSize="16sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="28dp" android:text="Reset password"
+            android:textColor="@color/campus_dark" android:textSize="30sp"
+            android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:layout_marginBottom="32dp"
+            android:text="Enter your email and we’ll send a recovery link if an account exists."
+            android:textColor="@color/campus_muted" android:textSize="15sp" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/emailBox" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="Email"
+            app:boxBackgroundMode="filled" app:boxBackgroundColor="@color/campus_mint">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/email" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="textEmailAddress"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:id="@+id/resetStatus" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="18dp"
+            android:textColor="@color/campus_muted" android:textSize="14sp" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/submit" android:layout_width="match_parent"
+            android:layout_height="54dp" android:layout_marginTop="24dp"
+            android:text="Send recovery link" android:textAllCaps="false"
+            android:textSize="16sp" app:backgroundTint="@color/campus_green"
+            app:cornerRadius="12dp" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

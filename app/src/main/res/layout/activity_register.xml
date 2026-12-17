@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/campus_cream"
+    android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+        <TextView android:id="@+id/welcome" android:layout_width="match_parent"
+            android:layout_height="48dp" android:gravity="center_vertical"
+            android:text="‹  Back" android:textColor="@color/campus_green"
+            android:textSize="16sp" android:textStyle="bold" />
+        <TextView android:id="@+id/formTitle" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="20dp"
+            android:text="Create account" android:textColor="@color/campus_dark"
+            android:textSize="30sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:layout_marginBottom="24dp"
+            android:text="Sign up to try Campus Taxi."
+            android:textColor="@color/campus_muted" android:textSize="14sp" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/fullNameBox" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:hint="Full name"
+            app:boxBackgroundMode="filled" app:boxBackgroundColor="@color/campus_mint">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/fullName" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="textPersonName"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/emailBox" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:hint="Email" app:boxBackgroundMode="filled"
+            app:boxBackgroundColor="@color/campus_mint">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/email" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="textEmailAddress"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/passwordBox" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:hint="Password" app:boxBackgroundMode="filled"
+            app:boxBackgroundColor="@color/campus_mint" app:endIconMode="password_toggle">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/password" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="textPassword"
+                android:maxLines="1" android:saveEnabled="false" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:text="Use at least 8 characters."
+            android:textColor="@color/campus_muted" android:textSize="12sp" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/confirmationBox" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:hint="Confirm password" app:boxBackgroundMode="filled"
+            app:boxBackgroundColor="@color/campus_mint" app:endIconMode="password_toggle">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/confirmation" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="textPassword"
+                android:maxLines="1" android:saveEnabled="false" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:id="@+id/authStatus" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="16dp"
+            android:text="@string/demo_ride_notice"
+            android:textColor="@color/campus_muted" android:textSize="13sp" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/submit" android:layout_width="match_parent"
+            android:layout_height="54dp" android:layout_marginTop="24dp"
+            android:text="Create account" android:textAllCaps="false"
+            android:textSize="16sp" app:backgroundTint="@color/campus_green"
+            app:cornerRadius="12dp" />
+        <TextView android:id="@+id/switchForm" android:layout_width="match_parent"
+            android:layout_height="56dp" android:gravity="center"
+            android:text="Already registered? Sign in"
+            android:textColor="@color/campus_green" android:textSize="14sp" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

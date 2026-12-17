@@ -1,0 +1,27 @@
+*.iml
+.gradle
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+
+# Local configuration and signing credentials
+local.properties
+firebase.properties
+google-services.json
+*firebase-adminsdk*.json
+keystore.properties
+*.keystore
+*.jks
+.env
+.env.*
+!.env.example
+
+# Generated packages, exports and temporary files
+/dist/
+/output/
+/tmp/
+*.apk
+*.aab
