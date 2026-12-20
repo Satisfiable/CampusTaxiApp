@@ -1,0 +1,14 @@
+Campus Taxi debug unit test results
+
+Existing Gradle run recorded 2026-12-17. Tests were not rerun for this upload.
+
+Tests: 11
+Passed: 11
+Failed: 0
+Skipped: 0
+
+DomainTest: 9 passed
+BookingApiTest: 2 passed
+
+Open html/index.html for the full Gradle report.
+JUnit XML results are in xml/.

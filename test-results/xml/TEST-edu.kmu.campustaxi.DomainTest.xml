@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="edu.kmu.campustaxi.DomainTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-17T14:41:54" hostname="OMEN" time="1.229">
+  <properties/>
+  <testcase name="cancellationWindow" classname="edu.kmu.campustaxi.DomainTest" time="0.005"/>
+  <testcase name="recordedCancellationPreservesStartedAndTerminalTrips" classname="edu.kmu.campustaxi.DomainTest" time="0.0"/>
+  <testcase name="demoRoutes" classname="edu.kmu.campustaxi.DomainTest" time="1.222"/>
+  <testcase name="recordedCancellationEndsAnUnstartedDemoRide" classname="edu.kmu.campustaxi.DomainTest" time="0.0"/>
+  <testcase name="invalidDistances" classname="edu.kmu.campustaxi.DomainTest" time="0.0"/>
+  <testcase name="kilometreBoundary" classname="edu.kmu.campustaxi.DomainTest" time="0.0"/>
+  <testcase name="demoProgressionRequiresAConfirmedRideAndStopsForCancellation" classname="edu.kmu.campustaxi.DomainTest" time="0.001"/>
+  <testcase name="demoFare" classname="edu.kmu.campustaxi.DomainTest" time="0.0"/>
+  <testcase name="terminalStatesNeverAdvance" classname="edu.kmu.campustaxi.DomainTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
