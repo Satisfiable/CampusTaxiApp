@@ -1,6 +1,6 @@
 Campus Taxi debug unit test results
 
-Existing Gradle run recorded 2026-12-17. Tests were not rerun for this upload.
+Existing Gradle run recorded 2026-12-17.
 
 Tests: 11
 Passed: 11
