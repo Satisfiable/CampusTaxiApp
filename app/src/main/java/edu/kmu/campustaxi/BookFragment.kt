@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.PopupMenu
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
@@ -23,7 +24,7 @@ import java.util.Locale
 class BookFragment : Fragment() {
     private val model: BookingModel by activityViewModels()
     private var binding: FragmentBookBinding? = null
-    private val prefs by lazy { requireContext().getSharedPreferences("campus_ui", 0) }
+    private val prefs get() = model.preferences
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         val b = FragmentBookBinding.inflate(inflater, container, false)
@@ -34,10 +35,7 @@ class BookFragment : Fragment() {
         b.minus.setOnClickListener { changePassengers(-1) }
         b.plus.setOnClickListener { changePassengers(1) }
         b.ride.setOnClickListener { showRideSheet() }
-        b.review.setOnClickListener {
-            prefs.edit().putString("driver_note", b.note.text?.toString().orEmpty()).apply()
-            activity.showReviewBooking()
-        }
+        b.review.setOnClickListener { activity.showReviewBooking() }
         b.dateRow.setOnClickListener { showDatePicker() }
         b.timeRow.setOnClickListener { showTimePicker() }
         b.payment.setOnClickListener { view ->
@@ -54,7 +52,9 @@ class BookFragment : Fragment() {
                 show()
             }
         }
-        b.note.setText(prefs.getString("driver_note", ""))
+        b.note.isSaveEnabled = false
+        b.note.setText(model.driverNote)
+        b.note.doAfterTextChanged { model.driverNote = it?.toString().orEmpty() }
         listOf(b.quiet, b.bags, b.accessible).forEach { chip ->
             chip.isChecked = prefs.getBoolean("preference_${chip.id}", chip.id == R.id.quiet)
             chip.setOnCheckedChangeListener { _, checked ->
@@ -143,9 +143,5 @@ class BookFragment : Fragment() {
         else String.format(Locale.US, "%02d:%02d", hour, minute)
     }
 
-    override fun onPause() {
-        binding?.let { prefs.edit().putString("driver_note", it.note.text?.toString().orEmpty()).apply() }
-        super.onPause()
-    }
     override fun onDestroyView() { binding = null; super.onDestroyView() }
 }

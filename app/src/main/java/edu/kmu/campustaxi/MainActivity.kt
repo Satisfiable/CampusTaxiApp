@@ -67,7 +67,7 @@ class MainActivity : AppCompatActivity() {
             override fun handleOnBackPressed() {
                 if (binding.drawer.isDrawerOpen(Gravity.START)) binding.drawer.closeDrawers()
                 else if (supportFragmentManager.findFragmentById(R.id.content) is ReviewBookingFragment) showBookingForm()
-                else if (supportFragmentManager.findFragmentById(R.id.content) is RequestingRideFragment) showReviewBooking()
+                else if (supportFragmentManager.findFragmentById(R.id.content) is RequestingRideFragment) showHome()
                 else if (supportFragmentManager.findFragmentById(R.id.content) is BookFragment) showRideSelection()
                 else if (supportFragmentManager.findFragmentById(R.id.content) is RideSelectionFragment) showDestination()
                 else if (supportFragmentManager.findFragmentById(R.id.content) is ReceiptFragment) showHistory()

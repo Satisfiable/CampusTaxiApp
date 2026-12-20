@@ -16,10 +16,8 @@ class RatingFragment : Fragment() {
         val activity = requireActivity() as MainActivity
         val state = model.state.value
         val tripId = state.id
-        val driver = state.trip?.driver?.takeIf { it.isNotBlank() } ?: "Jin Kim"
-        b.driverName.text = if (driver == "Jin Kim") "JK     Jin Kim" else driver
-        b.vehicle.text = if (driver == "Jin Kim") "White sedan / CT 2048 · demo"
-            else "Vehicle details not provided"
+        b.driverName.text = state.trip?.driver?.takeIf { it.isNotBlank() } ?: "Driver details unavailable"
+        b.vehicle.text = "Vehicle details not provided"
         val prefs = requireContext().getSharedPreferences("campus_ui", 0)
         if (tripId != null) {
             b.rating.rating = prefs.getInt("rating_$tripId", 5).toFloat()

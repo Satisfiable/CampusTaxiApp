@@ -72,16 +72,24 @@ class AccountFragment : Fragment() {
         b.back.setOnClickListener {
             if (fromDrawer) (requireActivity() as MainActivity).showHome() else showAccount()
         }
-        // Ride preferences are visual only and stay local to this screen.
+        // These demo controls store preferences on this device.
+        val preferences = model.preferences
+        b.rideNotifications.isChecked = preferences.getBoolean("ride_notifications", b.rideNotifications.isChecked)
+        b.rideNotifications.setOnCheckedChangeListener { _, enabled ->
+            preferences.edit().putBoolean("ride_notifications", enabled).apply()
+        }
         fun radiusLabel(km: Float) = getString(R.string.search_radius_km, km.toInt())
         b.searchRadius.setLabelFormatter { radiusLabel(it) }
+        b.searchRadius.value = preferences.getInt("search_radius_km", b.searchRadius.value.toInt())
+            .coerceIn(b.searchRadius.valueFrom.toInt(), b.searchRadius.valueTo.toInt()).toFloat()
         b.searchRadiusValue.text = radiusLabel(b.searchRadius.value)
-        b.searchRadius.addOnChangeListener { _, km, _ ->
+        b.searchRadius.addOnChangeListener { _, km, fromUser ->
             b.searchRadiusValue.text = radiusLabel(km)
+            if (fromUser) preferences.edit().putInt("search_radius_km", km.toInt()).apply()
         }
         b.largeText.isChecked = model.largeText.value
         b.sample.textSize = if (b.largeText.isChecked) 22f else 16f
-        b.largeText.setOnCheckedChangeListener { _, on -> model.large(on) }
+        b.largeText.setOnClickListener { model.large(b.largeText.isChecked) }
         b.paymentPreference.setOnClickListener { showPayment() }
         b.signOut.setOnClickListener {
             (requireActivity().application as TaxiApp).auth.signOut()
@@ -101,7 +109,7 @@ class AccountFragment : Fragment() {
         b.back.setOnClickListener {
             if (paymentBackToSettings) showSettings() else (requireActivity() as MainActivity).showHome()
         }
-        val preferences = requireContext().getSharedPreferences("campus_ui", Context.MODE_PRIVATE)
+        val preferences = model.preferences
         b.method.setAdapter(ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, paymentMethods))
         b.method.setText(preferences.paymentMethod, false)
         b.save.setOnClickListener {

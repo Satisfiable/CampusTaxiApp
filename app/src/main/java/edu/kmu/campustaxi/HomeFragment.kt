@@ -56,8 +56,7 @@ class HomeFragment : Fragment() {
         b.openMap.setOnClickListener { (requireActivity() as MainActivity).showOpenMap() }
         render = { state ->
             b.pickup.text = "Pickup: ${Catalog.places[state.draft.pickup].displayLabel()}\nChange pickup location  ›"
-            val chosen = requireContext().getSharedPreferences("campus_ui", 0)
-                .getBoolean("destination_confirmed", false)
+            val chosen = model.preferences.getBoolean("destination_confirmed", false)
             b.destination.text = if (chosen)
                 Catalog.places[state.draft.destination].displayLabel()
                 else "Choose a destination  ›"

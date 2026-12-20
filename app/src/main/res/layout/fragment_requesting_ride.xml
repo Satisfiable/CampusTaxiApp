@@ -136,10 +136,9 @@
         android:layout_marginLeft="20dp"
         android:layout_marginRight="20dp"
         android:layout_marginBottom="104dp"
-        android:enabled="false"
-        android:text="Request ride"
+        android:visibility="gone"
+        android:text="Retry request"
         android:textAllCaps="false"
-        android:textColor="@color/campus_muted"
-        app:backgroundTint="@color/campus_disabled"
+        app:backgroundTint="@color/campus_green"
         app:cornerRadius="12dp" />
 </LinearLayout>

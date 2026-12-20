@@ -31,29 +31,29 @@ class ReviewBookingFragment : Fragment() {
         render = { state ->
             if (state.id != null && !leaving) {
                 leaving = true
-                (requireActivity() as MainActivity).showActiveRide()
+                val activity = requireActivity() as MainActivity
+                if (state.submitted) activity.showActiveRide() else activity.showRequestingRide()
             } else {
                 b.pickup.text = Catalog.places[state.draft.pickup].displayLabel()
                 b.destination.text = Catalog.places[state.draft.destination].displayLabel()
                 b.ride.text = rides[state.draft.ride].label
                 b.arrival.text = state.route?.let { "About ${it.seconds / 60} min" } ?: "Calculating"
                 b.passengers.text = "${state.draft.passengers} passenger${if (state.draft.passengers == 1) "" else "s"}"
-                val preferences = requireContext().getSharedPreferences("campus_ui", 0)
+                val preferences = model.preferences
                 b.payment.text = preferences.paymentMethod
                 b.fare.text = state.route?.let { "KRW ${fare(rides[state.draft.ride].base, it.metres).formatWon()}" } ?: "—"
-                val scheduled = requireContext().getSharedPreferences("campus_ui", 0).let {
+                val scheduled = preferences.let {
                     it.getLong("pickup_date", 0L) != 0L || it.getInt("pickup_hour", -1) >= 0
                 }
                 b.status.text = when {
                     state.requestError -> BookingErrors.REQUEST
-                    state.busy && state.message == "Sending your ride request..." -> state.message
                     state.message == BookingErrors.ROUTE -> "${state.message} Tap to retry."
                     state.route == null -> state.message
                     scheduled -> "You can’t book ahead in this demo. We’ll send your request right away."
                     else -> getString(R.string.demo_ride_notice)
                 }
                 b.progress.visibility = if (state.busy) View.VISIBLE else View.GONE
-                b.requestRide.isEnabled = state.route != null && !state.busy
+                b.requestRide.isEnabled = state.id == null && state.route != null && !state.busy
             }
         }
         return b.root

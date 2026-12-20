@@ -53,6 +53,11 @@ class DestinationFragment : Fragment() {
             }
             b.confirm.isEnabled = false
             viewLifecycleOwner.lifecycleScope.launch {
+                val current = model.state.value
+                if (!current.busy && current.id != null && current.trip?.status !in terminalStatuses) {
+                    if (current.submitted) activity.showActiveRide() else activity.showRequestingRide()
+                    return@launch
+                }
                 val ready = model.startNewRide()
                 if (!ready) {
                     b.status.text = model.state.value.message
@@ -61,7 +66,7 @@ class DestinationFragment : Fragment() {
                     return@launch
                 }
                 model.change(model.state.value.draft.copy(pickup = pickup, destination = destination))
-                requireContext().getSharedPreferences("campus_ui", 0).edit()
+                model.preferences.edit()
                     .putBoolean("destination_confirmed", true).apply()
                 if (arguments?.getBoolean("fromDetails") == true) activity.showBookingForm()
                 else activity.showRideSelection()

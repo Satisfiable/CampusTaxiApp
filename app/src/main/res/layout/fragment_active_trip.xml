@@ -24,7 +24,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Your ride is on its way"
+            android:text="Loading booking…"
             android:textColor="@color/campus_dark"
             android:textSize="27sp"
             android:textStyle="bold" />
@@ -33,7 +33,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
-            android:text="Meet your driver at your pickup spot."
             android:textColor="@color/campus_muted"
             android:textSize="14sp" />
     </LinearLayout>
@@ -69,15 +68,9 @@
             android:background="@drawable/rounded_input"
             android:orientation="vertical"
             android:padding="16dp">
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="Request received" android:textColor="@color/campus_dark"
-                android:textSize="16sp" android:textStyle="bold" />
             <TextView android:id="@+id/route" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="7dp"
+                android:layout_height="wrap_content"
                 android:textColor="@color/campus_dark" android:textSize="15sp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" android:text="Keep this screen open for updates."
-                android:textColor="@color/campus_muted" android:textSize="14sp" />
         </LinearLayout>
         <LinearLayout
             android:id="@+id/arrivalPanel"
@@ -87,19 +80,19 @@
             android:visibility="gone">
             <TextView android:id="@+id/eta" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:background="@drawable/driver_eta"
-                android:padding="16dp" android:text="Demo · 3 min away"
+                android:padding="16dp" android:text="Arriving · demo ride"
                 android:textColor="@color/campus_dark" android:textSize="16sp"
                 android:textStyle="bold" />
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="14dp" android:background="@drawable/rounded_white"
                 android:orientation="vertical" android:padding="16dp">
                 <TextView android:id="@+id/driver" android:layout_width="match_parent"
-                    android:layout_height="wrap_content" android:text="JK     Jin Kim"
+                    android:layout_height="wrap_content" android:text="Driver details unavailable"
                     android:textColor="@color/campus_dark" android:textSize="17sp"
                     android:textStyle="bold" />
                 <TextView android:id="@+id/vehicle" android:layout_width="match_parent"
                     android:layout_height="wrap_content" android:layout_marginTop="6dp"
-                    android:text="White sedan / CT 2048 · demo"
+                    android:text="Vehicle details not provided"
                     android:textColor="@color/campus_muted" android:textSize="14sp" />
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/messageDriver"
@@ -135,9 +128,19 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:indeterminate="false"
+            android:indeterminate="true"
+            android:visibility="gone"
             app:indicatorColor="@color/campus_green"
             app:trackColor="@color/campus_mint" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/refreshStatus"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:text="Refresh status"
+            android:textAllCaps="false"
+            app:cornerRadius="12dp" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/cancel"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"

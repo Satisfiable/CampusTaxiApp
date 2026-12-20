@@ -27,6 +27,39 @@ class DomainTest {
         assertFalse(canCancel("IN_PROGRESS"))
         assertFalse(canCancel("COMPLETED"))
     }
+    @Test fun recordedCancellationEndsAnUnstartedDemoRide() {
+        assertNull(demoTripOutcome(null, cancellationRecorded = false))
+        for (ride in listOf(null, Trip(status = "SEARCHING"), Trip(status = "ASSIGNED"), Trip(status = "ARRIVING"))) {
+            assertEquals(ride, demoTripOutcome(ride, cancellationRecorded = false))
+            val cancelled = requireNotNull(demoTripOutcome(ride, cancellationRecorded = true))
+            assertEquals("CANCELLED", cancelled.status)
+            assertEquals(0L, cancelled.fareWon)
+        }
+    }
+
+    @Test fun recordedCancellationPreservesStartedAndTerminalTrips() {
+        for (status in setOf("IN_PROGRESS") + terminalStatuses) {
+            val trip = Trip(status = status, fareWon = 5400, note = "Existing update")
+            assertEquals(trip, demoTripOutcome(trip, cancellationRecorded = true))
+        }
+    }
+
+    @Test fun demoProgressionRequiresAConfirmedRideAndStopsForCancellation() {
+        val confirmed = BookingState(id = "demo", submitted = true)
+        assertTrue(confirmed.canAdvanceDemoRide)
+        assertTrue(confirmed.showingDemoArrival)
+        assertFalse(confirmed.showingDemoJourney)
+        assertTrue(confirmed.copy(demoJourneyStarted = true).showingDemoJourney)
+        assertFalse(confirmed.copy(submitted = false).canAdvanceDemoRide)
+        assertFalse(confirmed.copy(busy = true).canAdvanceDemoRide)
+        assertFalse(confirmed.copy(cancellationRequested = true).canAdvanceDemoRide)
+        for (status in setOf("IN_PROGRESS") + terminalStatuses) {
+            val updated = confirmed.copy(trip = Trip(status = status))
+            assertFalse(updated.canAdvanceDemoRide)
+            assertFalse(updated.showingDemoArrival)
+            assertFalse(updated.copy(demoJourneyStarted = true).showingDemoJourney)
+        }
+    }
     @Test fun demoRoutes() = runBlocking {
         val routes = Routes()
         val a = Catalog.places[0]; val b = Catalog.places[1]

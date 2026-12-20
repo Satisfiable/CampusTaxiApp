@@ -16,6 +16,12 @@ class TaxiApp : Application() {
             db.execSQL("DROP TABLE `Pending`")
         }
     }
+    private val submissionMigration = object : Migration(2, 3) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE ActiveBooking ADD COLUMN submitted INTEGER NOT NULL DEFAULT 1")
+            db.execSQL("ALTER TABLE ActiveBooking ADD COLUMN cancellationRequested INTEGER NOT NULL DEFAULT 0")
+        }
+    }
     var configError: String? = null
     lateinit var auth: FirebaseAuth
     lateinit var cloud: Cloud
@@ -23,7 +29,8 @@ class TaxiApp : Application() {
     override fun onCreate() {
         super.onCreate()
         db = Room.databaseBuilder(this, TaxiDatabase::class.java, "campus-taxi.db")
-            .addMigrations(activeBookingMigration).build()
+            .addMigrations(activeBookingMigration, submissionMigration).build()
+        getSharedPreferences("campus_ui", MODE_PRIVATE).edit().remove("driver_note").apply()
         if (listOf(BuildConfig.API_KEY, BuildConfig.APP_ID, BuildConfig.PROJECT_ID,
                 BuildConfig.DATABASE_URL).any { it.isBlank() || it.contains("replace-with") }) {
             configError = "Fill in firebase.properties and rebuild."
@@ -35,6 +42,7 @@ class TaxiApp : Application() {
                 .setProjectId(BuildConfig.PROJECT_ID).setDatabaseUrl(BuildConfig.DATABASE_URL)
                 .build())
             auth = FirebaseAuth.getInstance(app)
+            assignLegacySettingsOwner(auth.currentUser?.uid)
             cloud = Cloud(auth, FirebaseDatabase.getInstance(app), BuildConfig.DATABASE_URL)
         } catch (e: Exception) {
             configError = "Check firebase.properties and rebuild."

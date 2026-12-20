@@ -26,6 +26,8 @@
             android:id="@+id/emailBox" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:hint="Email"
             app:boxBackgroundMode="filled" app:boxBackgroundColor="@color/campus_mint"
+            app:errorTextColor="@color/campus_error"
+            app:boxStrokeErrorColor="@color/campus_error"
             app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp">
             <com.google.android.material.textfield.TextInputEditText
@@ -38,6 +40,8 @@
             android:layout_height="wrap_content" android:layout_marginTop="16dp"
             android:hint="Password" app:boxBackgroundMode="filled"
             app:boxBackgroundColor="@color/campus_mint" app:endIconMode="password_toggle"
+            app:errorTextColor="@color/campus_error"
+            app:boxStrokeErrorColor="@color/campus_error"
             app:boxCornerRadiusTopStart="12dp" app:boxCornerRadiusTopEnd="12dp"
             app:boxCornerRadiusBottomStart="12dp" app:boxCornerRadiusBottomEnd="12dp">
             <com.google.android.material.textfield.TextInputEditText
@@ -51,7 +55,7 @@
             android:textSize="14sp" />
         <TextView android:id="@+id/authStatus" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:layout_marginTop="8dp"
-            android:text="Use your demo account."
+            android:visibility="gone"
             android:textColor="@color/campus_muted" android:textSize="14sp" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/submit" android:layout_width="match_parent"

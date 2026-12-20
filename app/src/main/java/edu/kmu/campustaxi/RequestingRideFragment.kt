@@ -1,7 +1,6 @@
 package edu.kmu.campustaxi
 
 import android.os.Bundle
-import android.os.SystemClock
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -22,39 +21,49 @@ class RequestingRideFragment : Fragment() {
     private var failureSnackbar: Snackbar? = null
     private var failureShown = false
     private var leaving = false
-    private var openedAt = 0L
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         val b = FragmentRequestingRideBinding.inflate(inflater, container, false)
         binding = b
-        openedAt = SystemClock.elapsedRealtime()
-        b.back.setOnClickListener { (requireActivity() as MainActivity).showReviewBooking() }
+        b.back.setOnClickListener { goBack() }
+        b.requestRide.setOnClickListener { model.book() }
         return b.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 model.state.collect { state ->
-                    if (state.id != null && !leaving) {
-                        leaving = true
+                    if (state.submitted && !leaving) {
                         failureSnackbar?.dismiss()
-                        viewLifecycleOwner.lifecycleScope.launch {
-                            delay((4_000L - (SystemClock.elapsedRealtime() - openedAt)).coerceAtLeast(0L))
-                            (requireActivity() as MainActivity).showActiveRide()
-                        }
-                    } else if (!leaving && !state.busy && state.route == null) {
+                        binding?.requestStatus?.text = "Ride request received."
+                        binding?.requestHint?.text = "Opening your ride…"
+                        binding?.requestRide?.visibility = View.GONE
+                        delay(DEMO_STAGE_DURATION_MS)
+                        leaving = true
+                        (requireActivity() as MainActivity).showActiveRide()
+                    } else if (!leaving && !state.busy && state.id == null && state.route == null && !state.requestError) {
                         leaving = true
                         (requireActivity() as MainActivity).showReviewBooking()
                     } else binding?.let { b ->
                         b.pickup.text = Catalog.places[state.draft.pickup].displayLabel()
                         b.destination.text = Catalog.places[state.draft.destination].displayLabel()
-                        b.requestStatus.text = if (state.requestError) BookingErrors.REQUEST else getString(R.string.sending_request)
-                        b.requestHint.visibility = if (state.requestError) View.GONE else View.VISIBLE
-                        b.progress.isIndeterminate = !state.requestError
+                        val canRetry = !state.submitted && !state.busy && (state.requestError || state.id != null)
+                        b.requestStatus.text = when {
+                            state.submitted -> "Ride request received."
+                            state.requestError -> BookingErrors.REQUEST
+                            canRetry -> "Ride request confirmation is pending."
+                            else -> getString(R.string.sending_request)
+                        }
+                        b.requestHint.text = state.id?.let {
+                            "Request reference: ${it.take(8)}"
+                        } ?: "Please wait for confirmation."
+                        b.progress.isIndeterminate = state.busy && !state.submitted
+                        b.requestRide.text = "Retry request"
+                        b.requestRide.visibility = if (canRetry) View.VISIBLE else View.GONE
                         if (state.requestError) {
                             b.progress.setProgressCompat(43, false)
-                            if (!failureShown) showFailure(b.root)
+                            if (!failureShown) showFailure(b.root, state.id != null)
                         } else if (state.busy) {
                             failureShown = false
                             failureSnackbar?.dismiss()
@@ -66,9 +75,15 @@ class RequestingRideFragment : Fragment() {
         }
     }
 
-    private fun showFailure(root: View) {
+    private fun goBack() {
+        val activity = requireActivity() as MainActivity
+        if (model.state.value.id == null) activity.showReviewBooking() else activity.showHome()
+    }
+
+    private fun showFailure(root: View, savedRequest: Boolean) {
         failureShown = true
-        failureSnackbar = Snackbar.make(root, "Your details are saved.", Snackbar.LENGTH_INDEFINITE)
+        val message = if (savedRequest) "Your request is saved for retry." else "Try sending your request again."
+        failureSnackbar = Snackbar.make(root, message, Snackbar.LENGTH_LONG)
             .setBackgroundTint(ContextCompat.getColor(requireContext(), R.color.campus_dark))
             .setTextColor(ContextCompat.getColor(requireContext(), R.color.white))
             .setActionTextColor(ContextCompat.getColor(requireContext(), R.color.campus_yellow))
@@ -79,6 +94,8 @@ class RequestingRideFragment : Fragment() {
     override fun onDestroyView() {
         failureSnackbar?.dismiss()
         failureSnackbar = null
+        failureShown = false
+        leaving = false
         binding = null
         super.onDestroyView()
     }

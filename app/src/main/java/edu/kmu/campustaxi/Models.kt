@@ -27,6 +27,12 @@ fun fare(base: Long, metres: Int): Long {
     return base + ((metres + 999) / 1000) * 700L
 }
 fun canCancel(status: String) = status in setOf("SEARCHING", "ASSIGNED", "ARRIVING")
+
+internal fun demoTripOutcome(trip: Trip?, cancellationRecorded: Boolean): Trip? {
+    if (!cancellationRecorded || !canCancel(trip?.status ?: "SEARCHING")) return trip
+    return Trip(status = "CANCELLED", note = "Demo ride cancelled. You weren’t charged.")
+}
+
 fun canMove(from: String, to: String): Boolean = when (from) {
     "SEARCHING" -> to in setOf("ASSIGNED", "CANCELLED", "NO_DRIVERS")
     "ASSIGNED" -> to in setOf("ARRIVING", "CANCELLED")

@@ -38,13 +38,12 @@ class ReceiptFragment : Fragment() {
                     if (navigateWhenCleared && state.id == null) {
                         navigateWhenCleared = false
                         (requireActivity() as MainActivity).showDestination()
-                    } else if (state.id == null) {
+                    } else if (!state.busy && state.trip?.status != "COMPLETED") {
                         (requireActivity() as MainActivity).showHistory()
-                    } else binding?.let { b ->
+                    } else if (state.trip?.status == "COMPLETED") binding?.let { b ->
                         b.pickup.text = displayPlace(state.request?.pickup ?: Catalog.places[state.draft.pickup].label)
                         b.destination.text = displayPlace(state.request?.destination ?: Catalog.places[state.draft.destination].label)
-                        val amount = state.trip?.fareWon?.takeIf { it > 0 }
-                            ?: fare(rides[state.draft.ride].base, 1250)
+                        val amount = state.trip.fareWon
                         b.fare.text = "KRW ${amount.formatWon()}"
                         b.rideFare.text = "Ride fare  ·  KRW ${amount.formatWon()}"
                     }

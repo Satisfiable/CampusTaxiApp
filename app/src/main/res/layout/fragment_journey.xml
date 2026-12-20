@@ -88,7 +88,7 @@
                 android:id="@+id/driverName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="JK     Jin Kim"
+                android:text="Driver details unavailable"
                 android:textColor="@color/campus_dark"
                 android:textSize="17sp"
                 android:textStyle="bold" />
@@ -97,7 +97,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="White sedan / CT 2048 · demo"
+                android:text="Vehicle details not provided"
                 android:textColor="@color/campus_muted"
                 android:textSize="14sp" />
         </LinearLayout>
@@ -110,14 +110,13 @@
             android:text="Trip help"
             android:textAllCaps="false"
             app:cornerRadius="12dp" />
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/completeRide"
+        <TextView
+            android:id="@+id/dispatchStatus"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Complete ride · demo"
-            android:textAllCaps="false"
-            app:backgroundTint="@color/campus_green"
-            app:cornerRadius="12dp" />
+            android:text="Waiting for the dispatcher to complete this ride."
+            android:textColor="@color/campus_muted"
+            android:textSize="14sp" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

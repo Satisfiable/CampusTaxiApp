@@ -6,6 +6,7 @@ import android.widget.TextView
 import android.util.Patterns
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
@@ -95,6 +96,11 @@ class AuthActivity : AppCompatActivity() {
     ) {
         if (busy) return
         listOfNotNull(email.box, password.box, confirmation?.box, name?.box).forEach { it.error = null }
+        if (!create) {
+            status.isVisible = false
+            status.setTextColor(getColor(R.color.campus_muted))
+            status.text = null
+        }
         val address = email.edit.text.toString().trim()
         val secret = password.edit.text.toString()
         val displayName = name?.edit?.text.toString().trim()
@@ -105,11 +111,16 @@ class AuthActivity : AppCompatActivity() {
             create && secret.length < 8 -> password.box.error = "At least 8 characters"
             create && secret != confirmation?.edit?.text.toString() ->
                 confirmation?.box?.error = "Passwords don’t match"
-            services.configError != null -> status.text = services.configError
+            services.configError != null -> {
+                if (!create) status.setTextColor(getColor(R.color.campus_error))
+                status.text = services.configError
+                status.isVisible = true
+            }
             else -> lifecycleScope.launch {
                 busy = true
                 submit.isEnabled = false
                 status.text = "Please wait..."
+                status.isVisible = true
                 try {
                     if (create) {
                         val user = services.auth.createUserWithEmailAndPassword(address, secret).await().user
@@ -124,6 +135,7 @@ class AuthActivity : AppCompatActivity() {
                     enter()
                 } catch (cancelled: CancellationException) { throw cancelled }
                 catch (e: Exception) {
+                    if (!create) status.setTextColor(getColor(R.color.campus_error))
                     status.text = when {
                         e is FirebaseNetworkException -> "Check your connection."
                         create -> "Couldn’t create account. Try again."

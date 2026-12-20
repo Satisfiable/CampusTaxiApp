@@ -22,12 +22,12 @@
             android:layout_marginTop="25dp" android:background="@drawable/rounded_input"
             android:orientation="vertical" android:padding="16dp">
             <TextView android:id="@+id/driverName" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:text="JK     Jin Kim"
+                android:layout_height="wrap_content" android:text="Driver details unavailable"
                 android:textColor="@color/campus_dark" android:textSize="17sp"
                 android:textStyle="bold" />
             <TextView android:id="@+id/vehicle" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:layout_marginTop="6dp"
-                android:text="White sedan / CT 2048 · demo"
+                android:text="Vehicle details not provided"
                 android:textColor="@color/campus_muted" android:textSize="14sp" />
         </LinearLayout>
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
